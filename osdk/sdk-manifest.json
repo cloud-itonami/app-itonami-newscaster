@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-newscaster-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiNewscaster",
+  "ontologySha256": "658333a70d9c225f938f05af28d7797d63c4898378810732a8103b499d79ee4a",
+  "ontologyMetadataSha256": "d1a8abf6453619778bb71240079833dfd936e8279c3e164a384130460d8b749a",
+  "sdkTreeSha256": "50083e4abc32e61fa55dc3b661ad10346bba8d371f277e0ce090224aa31d9fd7",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "01e25af00e07b8f6c2cea50614b87fb557d263efb1f42d644785c35a2ebfc0a2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6c271726f83eeb792554a0e5312be5d1a64723e17fc290cdfc6ce19f7ceb73a0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0537f8745817ebd9fff33ea19add3908be380e977777a3157e6855ac26e42692"
+    },
+    {
+      "path": "sdk/ontology/actions/generateChannelRundown.ts",
+      "sha256": "5728166baf5364ce2d2ea626b839900cf38ccb8118e95c445d088fd860615f6a"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestSourceArticle.ts",
+      "sha256": "3dc1d238dfffeafb78b8be07d366b16df9312961c5287a052d258b08aa76ce23"
+    },
+    {
+      "path": "sdk/ontology/actions/publishRenderedVideo.ts",
+      "sha256": "6f18290accc1fc0e8045315e314cffeb03019a3d48a817d433b8879b70e35ecc"
+    },
+    {
+      "path": "sdk/ontology/actions/renderAnchorVideo.ts",
+      "sha256": "35c0a0ff5a9a55f9a31c77009053f927aeb6c1b6fae40849a0c3769dec81671c"
+    },
+    {
+      "path": "sdk/ontology/actions/submitEditorialSignoff.ts",
+      "sha256": "d88dc22abc5490fe2812bc005a51fcdc97585564980c69ed08d0c6643288e389"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2a477b3e14aaa72467e8f52664b6988ef5f2f9886bfb3e78af5198c803ca300e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6016783619c222d798b9971f0699d52c1709903619cf335a5bf2c9eae4f68c50"
+    },
+    {
+      "path": "sdk/ontology/objects/AnchorScript.ts",
+      "sha256": "3f4d31eef67ccd5d86a2e63520a0233cd6d7954c547a9c48fa220c347d71b1c3"
+    },
+    {
+      "path": "sdk/ontology/objects/BroadcastChannel.ts",
+      "sha256": "1fe89f039277713265e118db5ffcf34fa2d55e98db8a1856ee405a043274316b"
+    },
+    {
+      "path": "sdk/ontology/objects/ChannelRundown.ts",
+      "sha256": "a59869cca28e88c183e0d4d8aa6a81150a8028464869ca952810a6ea68d69b6f"
+    },
+    {
+      "path": "sdk/ontology/objects/EditorialSignoff.ts",
+      "sha256": "4ddf8547f2a4aea0ff20c97f16d0d2ddaa8fc7a57c69c4b9663e2c7b47ab2372"
+    },
+    {
+      "path": "sdk/ontology/objects/RenderedVideo.ts",
+      "sha256": "cd5de8cb6f30b51bb870ad6ac9113f80e069ceb8a863628274ab30a64cbd6555"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceArticle.ts",
+      "sha256": "fbd0968dd4505b035b69b7316a580f3cfa365aba3f508997bd2dcfee7336f32e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
