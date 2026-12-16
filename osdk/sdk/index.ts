@@ -15,6 +15,8 @@ export {
   BroadcastChannel,
   ChannelRundown,
   EditorialSignoff,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   RenderedVideo,
   SourceArticle,
 } from './ontology/objects.js';

@@ -18,25 +18,33 @@ import type {
 
 export namespace AnchorScript {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedDurationSec'
     | 'executionMode'
     | 'generatedAt'
     | 'governanceStatus'
+    | 'llmModelId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'scriptText'
-    | 'segmentIndex'
     | 'updatedAt'
     | 'validationDigest'
     | 'wordCount';
 
   export interface Links {
-    readonly renderedVideos: RenderedVideo.ObjectSet;
-    readonly rundown: $SingleLinkAccessor<ChannelRundown>;
+    readonly renderedVideos: $SingleLinkAccessor<RenderedVideo>;
+    readonly rundown: ChannelRundown.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +66,6 @@ export namespace AnchorScript {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDurationSec'
-     */
-    readonly estimatedDurationSec: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,15 +84,27 @@ export namespace AnchorScript {
     /**
      *   property status: active
      *
-     *   display name: 'ScriptText'
+     *   display name: 'LlmModelId'
      */
-    readonly scriptText: $PropType['string'] | undefined;
+    readonly llmModelId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SegmentIndex'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly segmentIndex: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScriptText'
+     */
+    readonly scriptText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface AnchorScript extends $ObjectTypeDefinition {
     strictProps: AnchorScript.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AnchorScript';
-    description: 'The generated anchor narration script for a specific rundown segment, produced by the anchor-LLM pipeline.';
+    description: 'An LLM-generated anchor reading script tied to a specific rundown segment.';
     displayName: 'Anchor Script';
     icon: {
       type: 'blueprint';
@@ -148,19 +162,25 @@ export interface AnchorScript extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      renderedVideos: $ObjectMetadata.Link<RenderedVideo, true>;
-      rundown: $ObjectMetadata.Link<ChannelRundown, false>;
+      renderedVideos: $ObjectMetadata.Link<RenderedVideo, false>;
+      rundown: $ObjectMetadata.Link<ChannelRundown, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +202,6 @@ export interface AnchorScript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDurationSec'
-       */
-      estimatedDurationSec: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,15 +220,27 @@ export interface AnchorScript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScriptText'
+       *   display name: 'LlmModelId'
        */
-      scriptText: $PropertyDef<'string', 'nullable', 'single'>;
+      llmModelId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SegmentIndex'
+       *   display name: 'OntologyVerificationState'
        */
-      segmentIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScriptText'
+       */
+      scriptText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

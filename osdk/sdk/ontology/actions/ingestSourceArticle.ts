@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestSourceArticle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,20 +47,26 @@ export namespace ingestSourceArticle {
       nullable: false;
       type: 'string';
     };
+    headline: {
+      displayName: 'Headline';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     ingestedAt: {
       displayName: 'IngestedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    isSocialPost: {
-      displayName: 'IsSocialPost';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    provenance: {
-      displayName: 'Provenance';
+    provenanceUrl: {
+      displayName: 'ProvenanceUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,14 +77,14 @@ export namespace ingestSourceArticle {
       nullable: true;
       type: 'double';
     };
-    rightsPolicy: {
-      displayName: 'RightsPolicy';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    sourceUrl: {
-      displayName: 'SourceUrl';
+    rightsPolicy: {
+      displayName: 'RightsPolicy';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,9 +104,11 @@ export namespace ingestSourceArticle {
   };
 
   /**
-   * Ingest a new article or social post as a durable ground datom, always-on observation step.
+   * Ingest a new article from A-layer feeds or app-aozora social posts, computing provenance digest and rights policy.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +119,19 @@ export namespace ingestSourceArticle {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly headline: ActionParam.PrimitiveType<'string'>;
+
     readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isSocialPost?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly provenance: ActionParam.PrimitiveType<'string'>;
+    readonly provenanceUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly relevanceScore?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly rightsPolicy: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
+    readonly rightsPolicy: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace ingestSourceArticle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingest a new article or social post as a durable ground datom, always-on observation step.
+     * Ingest a new article from A-layer feeds or app-aozora social posts, computing provenance digest and rights policy.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestSourceArticle.Params,
@@ -140,30 +156,32 @@ export namespace ingestSourceArticle {
 }
 
 /**
- * Ingest a new article or social post as a durable ground datom, always-on observation step.
+ * Ingest a new article from A-layer feeds or app-aozora social posts, computing provenance digest and rights policy.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} headline
  * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} [isSocialPost]
- * @param {ActionParam.PrimitiveType<"string">} provenance
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} provenanceUrl
  * @param {ActionParam.PrimitiveType<"double">} [relevanceScore]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} rightsPolicy
- * @param {ActionParam.PrimitiveType<"string">} sourceUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestSourceArticle extends ActionDefinition<ingestSourceArticle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestSourceArticle';
-    description: 'Ingest a new article or social post as a durable ground datom, always-on observation step.';
+    description: 'Ingest a new article from A-layer feeds or app-aozora social posts, computing provenance digest and rights policy.';
     displayName: 'Ingest Source Article';
     modifiedEntities: {
       SourceArticle: {

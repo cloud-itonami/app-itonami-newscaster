@@ -15,6 +15,12 @@ export namespace generateChannelRundown {
       displayName: 'BroadcastDate';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,12 +47,6 @@ export namespace generateChannelRundown {
       nullable: false;
       type: 'string';
     };
-    fleetPulseSlot: {
-      displayName: 'FleetPulseSlot';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     generatedAt: {
       displayName: 'GeneratedAt';
       multiplicity: false;
@@ -59,6 +59,18 @@ export namespace generateChannelRundown {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     segmentCount: {
       displayName: 'SegmentCount';
       multiplicity: false;
@@ -68,7 +80,7 @@ export namespace generateChannelRundown {
     status: {
       displayName: 'Status';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +98,12 @@ export namespace generateChannelRundown {
   };
 
   /**
-   * Invoke the anchor-LLM to produce a daily broadcast schedule from ingested source articles.
+   * Auto-generate a daily broadcast schedule by selecting and ordering source articles into segments.
    */
   export interface Params {
-    readonly broadcastDate: ActionParam.PrimitiveType<'string'>;
+    readonly broadcastDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +113,17 @@ export namespace generateChannelRundown {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fleetPulseSlot: ActionParam.PrimitiveType<'integer'>;
-
     readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly segmentCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly status: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace generateChannelRundown {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invoke the anchor-LLM to produce a daily broadcast schedule from ingested source articles.
+     * Auto-generate a daily broadcast schedule by selecting and ordering source articles into segments.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateChannelRundown.Params,
@@ -132,29 +148,31 @@ export namespace generateChannelRundown {
 }
 
 /**
- * Invoke the anchor-LLM to produce a daily broadcast schedule from ingested source articles.
+ * Auto-generate a daily broadcast schedule by selecting and ordering source articles into segments.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} broadcastDate
+ * @param {ActionParam.PrimitiveType<"timestamp">} broadcastDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} fleetPulseSlot
  * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} segmentCount
- * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateChannelRundown extends ActionDefinition<generateChannelRundown.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateChannelRundown';
-    description: 'Invoke the anchor-LLM to produce a daily broadcast schedule from ingested source articles.';
+    description: 'Auto-generate a daily broadcast schedule by selecting and ordering source articles into segments.';
     displayName: 'Generate Channel Rundown';
     modifiedEntities: {
       ChannelRundown: {

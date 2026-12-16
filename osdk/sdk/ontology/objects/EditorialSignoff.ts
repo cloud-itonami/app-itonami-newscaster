@@ -18,20 +18,22 @@ import type {
 export namespace EditorialSignoff {
   export type PropertyKeys =
     | 'approverId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'decision'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'feedbackNotes'
     | 'governanceStatus'
-    | 'governorVerdict'
-    | 'reviewedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewNotes'
+    | 'signedOffAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly renderedVideo: $SingleLinkAccessor<RenderedVideo>;
+    readonly video: RenderedVideo.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +43,12 @@ export namespace EditorialSignoff {
      *   display name: 'ApproverId'
      */
     readonly approverId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace EditorialSignoff {
     /**
      *   property status: active
      *
-     *   display name: 'FeedbackNotes'
-     */
-    readonly feedbackNotes: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorVerdict'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorVerdict: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewNotes'
+     */
+    readonly reviewNotes: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignedOffAt'
+     */
+    readonly signedOffAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface EditorialSignoff extends $ObjectTypeDefinition {
     strictProps: EditorialSignoff.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EditorialSignoff';
-    description: 'A human editorial approval record (放送考査) that gates publication of a rendered video through the EditorialGovernor.';
+    description: 'A human editorial approval record (放送考査) gating publication of rendered content.';
     displayName: 'Editorial Sign-off';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface EditorialSignoff extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      renderedVideo: $ObjectMetadata.Link<RenderedVideo, false>;
+      video: $ObjectMetadata.Link<RenderedVideo, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +178,12 @@ export interface EditorialSignoff extends $ObjectTypeDefinition {
        *   display name: 'ApproverId'
        */
       approverId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface EditorialSignoff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeedbackNotes'
-       */
-      feedbackNotes: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorVerdict'
+       *   display name: 'OntologyVerificationState'
        */
-      governorVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewNotes'
+       */
+      reviewNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignedOffAt'
+       */
+      signedOffAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

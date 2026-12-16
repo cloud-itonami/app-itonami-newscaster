@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishRenderedVideo {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,14 +47,14 @@ export namespace publishRenderedVideo {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    renderDurationSec: {
-      displayName: 'RenderDurationSec';
+    renderDurationSeconds: {
+      displayName: 'RenderDurationSeconds';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -59,16 +65,16 @@ export namespace publishRenderedVideo {
       nullable: true;
       type: 'timestamp';
     };
-    resolution: {
-      displayName: 'Resolution';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     ttsEngine: {
       displayName: 'TtsEngine';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +98,11 @@ export namespace publishRenderedVideo {
   };
 
   /**
-   * Upload and publish a rendered video to YouTube after editorial sign-off is approved.
+   * Publish an approved rendered video to YouTube, enforcing egress-permitted governance checks.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,15 +113,15 @@ export namespace publishRenderedVideo {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly renderDurationSec: ActionParam.PrimitiveType<'double'>;
+    readonly renderDurationSeconds: ActionParam.PrimitiveType<'double'>;
 
     readonly renderedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly resolution: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ttsEngine?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ttsEngine: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace publishRenderedVideo {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Upload and publish a rendered video to YouTube after editorial sign-off is approved.
+     * Publish an approved rendered video to YouTube, enforcing egress-permitted governance checks.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishRenderedVideo.Params,
@@ -140,22 +148,23 @@ export namespace publishRenderedVideo {
 }
 
 /**
- * Upload and publish a rendered video to YouTube after editorial sign-off is approved.
+ * Publish an approved rendered video to YouTube, enforcing egress-permitted governance checks.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"double">} renderDurationSec
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} renderDurationSeconds
  * @param {ActionParam.PrimitiveType<"timestamp">} [renderedAt]
- * @param {ActionParam.PrimitiveType<"string">} resolution
- * @param {ActionParam.PrimitiveType<"string">} [ttsEngine]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} ttsEngine
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} youtubeVideoId
@@ -163,7 +172,7 @@ export namespace publishRenderedVideo {
 export interface publishRenderedVideo extends ActionDefinition<publishRenderedVideo.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishRenderedVideo';
-    description: 'Upload and publish a rendered video to YouTube after editorial sign-off is approved.';
+    description: 'Publish an approved rendered video to YouTube, enforcing egress-permitted governance checks.';
     displayName: 'Publish Rendered Video';
     modifiedEntities: {
       RenderedVideo: {

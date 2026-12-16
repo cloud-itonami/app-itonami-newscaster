@@ -17,22 +17,37 @@ import type {
 
 export namespace BroadcastChannel {
   export type PropertyKeys =
+    | 'active'
+    | 'canonicalTargetId'
     | 'channelName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'totalPublishedVideos'
+    | 'governorMode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly rundowns: ChannelRundown.ObjectSet;
+    readonly rundowns: $SingleLinkAccessor<ChannelRundown>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Active'
+     */
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +87,21 @@ export namespace BroadcastChannel {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'GovernorMode'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly governorMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalPublishedVideos'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalPublishedVideos: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface BroadcastChannel extends $ObjectTypeDefinition {
     strictProps: BroadcastChannel.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BroadcastChannel';
-    description: 'A persistent channel entity (編成表 as data) that accumulates rundowns, scripts, and published videos over time.';
+    description: 'A logical broadcast channel definition with editorial governance configuration.';
     displayName: 'Broadcast Channel';
     icon: {
       type: 'blueprint';
@@ -132,18 +153,30 @@ export interface BroadcastChannel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      rundowns: $ObjectMetadata.Link<ChannelRundown, true>;
+      rundowns: $ObjectMetadata.Link<ChannelRundown, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Active'
+       */
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +216,21 @@ export interface BroadcastChannel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'GovernorMode'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      governorMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalPublishedVideos'
+       *   display name: 'OntologyVerificationState'
        */
-      totalPublishedVideos: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
