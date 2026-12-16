@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ChannelRundown } from './ChannelRundown.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +19,35 @@ import type {
 
 export namespace SourceArticle {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'headline'
     | 'ingestedAt'
-    | 'isSocialPost'
-    | 'provenance'
+    | 'ontologyVerificationState'
+    | 'provenanceUrl'
     | 'relevanceScore'
+    | 'repositoryAnchorId'
     | 'rightsPolicy'
-    | 'sourceUrl'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceArticles: ChannelRundown.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly rundown: ChannelRundown.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,21 +81,27 @@ export namespace SourceArticle {
     /**
      *   property status: active
      *
+     *   display name: 'Headline'
+     */
+    readonly headline: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IngestedAt'
      */
     readonly ingestedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSocialPost'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSocialPost: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Provenance'
+     *   display name: 'ProvenanceUrl'
      */
-    readonly provenance: $PropType['string'] | undefined;
+    readonly provenanceUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +111,15 @@ export namespace SourceArticle {
     /**
      *   property status: active
      *
-     *   display name: 'RightsPolicy'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rightsPolicy: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RightsPolicy'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly rightsPolicy: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +162,7 @@ export interface SourceArticle extends $ObjectTypeDefinition {
     strictProps: SourceArticle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourceArticle';
-    description: 'A durable ground datom ingested from the A-layer news pipeline or app-aozora social posts, serving as provenance for broadcast segments.';
+    description: 'A provenance-tracked news article ingested from A-layer feeds or social posts via app-aozora.';
     displayName: 'Source Article';
     icon: {
       type: 'blueprint';
@@ -153,18 +171,26 @@ export interface SourceArticle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceArticles: $ObjectMetadata.Link<ChannelRundown, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      rundown: $ObjectMetadata.Link<ChannelRundown, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,21 +224,27 @@ export interface SourceArticle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Headline'
+       */
+      headline: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IngestedAt'
        */
       ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSocialPost'
+       *   display name: 'OntologyVerificationState'
        */
-      isSocialPost: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Provenance'
+       *   display name: 'ProvenanceUrl'
        */
-      provenance: $PropertyDef<'string', 'nullable', 'single'>;
+      provenanceUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +254,15 @@ export interface SourceArticle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RightsPolicy'
+       *   display name: 'RepositoryAnchorId'
        */
-      rightsPolicy: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RightsPolicy'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      rightsPolicy: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SourceArticle } from './SourceArticle.js';
-import type { AnchorScript } from './AnchorScript.js';
 import type { BroadcastChannel } from './BroadcastChannel.js';
+import type { AnchorScript } from './AnchorScript.js';
+import type { SourceArticle } from './SourceArticle.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,22 +20,24 @@ import type {
 export namespace ChannelRundown {
   export type PropertyKeys =
     | 'broadcastDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fleetPulseSlot'
     | 'generatedAt'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'segmentCount'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly anchorScripts: AnchorScript.ObjectSet;
-    readonly broadcastChannel: $SingleLinkAccessor<BroadcastChannel>;
-    readonly rundowns: $SingleLinkAccessor<SourceArticle>;
+    readonly channel: BroadcastChannel.ObjectSet;
+    readonly scripts: $SingleLinkAccessor<AnchorScript>;
+    readonly sourceArticles: $SingleLinkAccessor<SourceArticle>;
   }
 
   export interface Props {
@@ -44,7 +46,13 @@ export namespace ChannelRundown {
      *
      *   display name: 'BroadcastDate'
      */
-    readonly broadcastDate: $PropType['string'] | undefined;
+    readonly broadcastDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,12 +80,6 @@ export namespace ChannelRundown {
     /**
      *   property status: active
      *
-     *   display name: 'FleetPulseSlot'
-     */
-    readonly fleetPulseSlot: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GeneratedAt'
      */
     readonly generatedAt: $PropType['timestamp'] | undefined;
@@ -87,6 +89,18 @@ export namespace ChannelRundown {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +155,7 @@ export interface ChannelRundown extends $ObjectTypeDefinition {
     strictProps: ChannelRundown.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChannelRundown';
-    description: 'A daily broadcast schedule (編成表) that sequences segments for a given broadcast day, mapping source articles to air slots.';
+    description: 'A daily broadcast schedule (編成表) listing ordered segments for a broadcast channel.';
     displayName: 'Channel Rundown';
     icon: {
       type: 'blueprint';
@@ -150,15 +164,15 @@ export interface ChannelRundown extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anchorScripts: $ObjectMetadata.Link<AnchorScript, true>;
-      broadcastChannel: $ObjectMetadata.Link<BroadcastChannel, false>;
-      rundowns: $ObjectMetadata.Link<SourceArticle, false>;
+      channel: $ObjectMetadata.Link<BroadcastChannel, true>;
+      scripts: $ObjectMetadata.Link<AnchorScript, false>;
+      sourceArticles: $ObjectMetadata.Link<SourceArticle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -169,7 +183,13 @@ export interface ChannelRundown extends $ObjectTypeDefinition {
        *
        *   display name: 'BroadcastDate'
        */
-      broadcastDate: $PropertyDef<'string', 'nullable', 'single'>;
+      broadcastDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,12 +217,6 @@ export interface ChannelRundown extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FleetPulseSlot'
-       */
-      fleetPulseSlot: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GeneratedAt'
        */
       generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -212,6 +226,18 @@ export interface ChannelRundown extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

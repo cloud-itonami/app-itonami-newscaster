@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-newscaster
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.itonaminewscaster.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-newscaster")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 10390)
+    (:md/sha256 "65d3c2a40090b889dc89ae4d6bb58087e9d3a65f3f8f2d6a10768f09e57e9ed3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/DESIGN.md")
+    (:md/role :doc)
+    (:md/bytes 6570)
+    (:md/sha256 "8627564ceb6d493755728588c8c1dce18393ef0b4ee9a3e643b84c8bacc08e53"))
+
+)

@@ -18,26 +18,33 @@ import type {
 
 export namespace RenderedVideo {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'renderDurationSec'
+    | 'ontologyVerificationState'
+    | 'renderDurationSeconds'
     | 'renderedAt'
-    | 'resolution'
+    | 'repositoryAnchorId'
     | 'ttsEngine'
     | 'updatedAt'
     | 'validationDigest'
     | 'youtubeVideoId';
 
   export interface Links {
-    readonly anchorScript: $SingleLinkAccessor<AnchorScript>;
-    readonly editorialSignoffs: EditorialSignoff.ObjectSet;
+    readonly signoffs: $SingleLinkAccessor<EditorialSignoff>;
+    readonly sourceScript: AnchorScript.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,15 +78,15 @@ export namespace RenderedVideo {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenderDurationSec'
+     *   display name: 'RenderDurationSeconds'
      */
-    readonly renderDurationSec: $PropType['double'] | undefined;
+    readonly renderDurationSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +96,9 @@ export namespace RenderedVideo {
     /**
      *   property status: active
      *
-     *   display name: 'Resolution'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolution: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +153,7 @@ export interface RenderedVideo extends $ObjectTypeDefinition {
     strictProps: RenderedVideo.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RenderedVideo';
-    description: 'A YouTube-ready video artifact produced by the render pipeline from an anchor script and TTS output.';
+    description: 'A YouTube-ready video artifact produced by TTS and rendering pipelines.';
     displayName: 'Rendered Video';
     icon: {
       type: 'blueprint';
@@ -155,19 +162,25 @@ export interface RenderedVideo extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anchorScript: $ObjectMetadata.Link<AnchorScript, false>;
-      editorialSignoffs: $ObjectMetadata.Link<EditorialSignoff, true>;
+      signoffs: $ObjectMetadata.Link<EditorialSignoff, false>;
+      sourceScript: $ObjectMetadata.Link<AnchorScript, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,15 +214,15 @@ export interface RenderedVideo extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenderDurationSec'
+       *   display name: 'RenderDurationSeconds'
        */
-      renderDurationSec: $PropertyDef<'double', 'nullable', 'single'>;
+      renderDurationSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,9 +232,9 @@ export interface RenderedVideo extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Resolution'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolution: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
